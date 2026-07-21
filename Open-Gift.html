@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Your Gift 🎁</title>
+
+    <link rel="stylesheet" href="Style/Open-Gift.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <span class="heart h1">❤️</span>
+    <span class="heart h2">💖</span>
+    <span class="heart h3">💕</span>
+    <span class="heart h4">❤️</span>
+
+    <!-- Floating Flowers -->
+    <span class="flower f1">🌸</span>
+    <span class="flower f2">🌷</span>
+    <span class="flower f3">🌺</span>
+    <span class="flower f4">🌸</span>
+
+    <div class="container">
+
+
+        <!-- Gift -->
+        <div class="gift" id="gift">
+            🎁
+        </div>
+
+        <p class="click-text">Tap the gift ❤️</p>
+
+    </div>
+
+    <script>
+        const gift = document.getElementById("gift");
+
+        gift.addEventListener("click", () => {
+
+            gift.classList.add("open");
+
+            setTimeout(() => {
+                window.location.href = "Welcome.html";
+            },1500);
+
+        });
+    </script>
+
+</body>
+</html>

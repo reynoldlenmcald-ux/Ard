@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cake Surprise 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6ec 0%, #ffb3de 25%, #d9a6ff 55%, #b57bff 80%, #9b4dff 100%);
+    background-size: 400% 400%;
+    animation: bgShift 14s ease infinite;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .bokeh {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    filter: blur(1px);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
+  }
+
+  h1.title {
+    font-family:'Times New Roman', Times, serif;
+    font-size: clamp(32px, 7vw, 56px);
+    color: #ffffff;
+    text-shadow: 0 3px 0 rgba(155,60,200,0.35), 0 6px 18px rgba(120,20,160,0.35);
+    margin: 10px 0 4px;
+    letter-spacing: 1px;
+  }
+
+  p.subtitle {
+    color: #fff0fb;
+    font-size: clamp(14px, 3vw, 18px);
+    margin: 0 0 30px;
+    text-shadow: 0 2px 6px rgba(120,20,160,0.3);
+    font-weight: 600;
+  }
+
+  .cake-wrap {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 10px auto 26px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .cake-wrap:hover { transform: scale(1.04) rotate(-1deg); }
+  .cake-wrap.popped { animation: popCake 0.6s ease forwards; }
+  @keyframes popCake {
+    0% { transform: scale(1); opacity: 1; }
+    60% { transform: scale(1.25) rotate(6deg); opacity: 1; }
+    100% { transform: scale(0.2) rotate(20deg); opacity: 0; }
+  }
+
+  .plate {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 210px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    box-shadow: 0 6px 18px rgba(120,20,160,0.25);
+  }
+
+  .tier {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    border-radius: 14px;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,0.06), 0 8px 14px rgba(120,20,160,0.2);
+  }
+  .tier-bottom {
+    bottom: 22px; width: 190px; height: 78px;
+    background: linear-gradient(180deg, #ffc4e8, #ff8fd0);
+  }
+  .tier-top {
+    bottom: 92px; width: 140px; height: 62px;
+    background: linear-gradient(180deg, #e9c6ff, #c98bff);
+  }
+  .drip {
+    position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%);
+    width: 150px; height: 20px;
+    background: repeating-linear-gradient(90deg, #ffe0f5 0 10px, transparent 10px 20px);
+  mask-image:
+    linear-gradient(black, transparent),
+    radial-gradient(circle at 10px 0, transparent 6px, black 7px);
+
+-webkit-mask-image:
+    linear-gradient(black, transparent),
+    radial-gradient(circle at 10px 0, transparent 6px, black 7px);
+  }
+
+  .candle {
+    position: absolute; bottom: 154px; width: 8px; height: 34px; border-radius: 3px;
+    background: linear-gradient(180deg, #fff5d6, #ffd97a);
+  }
+  .flame {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 16px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff6c8, #ffb347 60%, #ff6b35 100%);
+    animation: flicker 0.9s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px rgba(255,170,60,0.8);
+  }
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+    100% { transform: translateX(-50%) scale(1.12) rotate(3deg); }
+  }
+
+  .tap-hint {
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: -6px;
+    text-shadow: 0 2px 6px rgba(120,20,160,0.35);
+    animation: pulseText 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseText { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+  .surprise-title {
+    display: none;
+    font-family:'Times New Roman', Times, serif;
+    font-size: clamp(30px, 8vw, 62px);
+    color: #fff;
+    text-shadow: 0 4px 0 rgba(155,60,200,0.4), 0 10px 24px rgba(120,20,160,0.4);
+    margin: 6px 0 30px;
+    animation: bounceIn 0.7s ease forwards;
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .balloon {
+    position: fixed;
+    bottom: -120px;
+    width: 46px; height: 58px;
+    border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 50%; width: 1px; height: 30px;
+    background: rgba(255,255,255,0.6);
+  }
+  @keyframes riseBalloon {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) translateX(var(--drift)) rotate(var(--rot)); opacity: 0; }
+  }
+
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px; height: 14px;
+    z-index: 6;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(600deg); opacity: 0.9; }
+  }
+
+  .gallery-heading {
+    display: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(16px, 3vw, 20px);
+    margin-bottom: 22px;
+    text-shadow: 0 2px 6px rgba(120,20,160,0.35);
+  }
+
+  .gallery {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .polaroid {
+    width: 250px;
+    height: 300px;
+    background: transparent;
+    padding: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    transform: translateY(40px) scale(0.7) rotate(var(--tilt));
+    opacity: 0;
+    animation: popPhoto 0.55s cubic-bezier(.2,1.4,.4,1) forwards;
+    animation-delay: var(--delay);
+    perspective: 800px;
+    cursor: pointer;
+  }
+  @keyframes popPhoto {
+    to { transform: translateY(0) scale(1) rotate(var(--tilt)); opacity: 1; }
+  }
+  .polaroid:hover { transform: translateY(-6px) scale(1.05) rotate(0deg); transition: transform 0.25s ease; z-index: 2; }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(.4,.2,.2,1);
+    transform-style: preserve-3d;
+  }
+  .polaroid.flipped .flip-inner { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 6px;
+    box-shadow: 0 10px 22px rgba(120,20,160,0.28);
+    background: #fff;
+  }
+  .flip-front {
+    padding: 10px 10px 0;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: linear-gradient(135deg, #ff8fd0, #a566ff);
+  }
+  .flip-back p {
+    margin: 0;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(120,20,160,0.35);
+  }
+
+  .photo-inner {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+  .photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .polaroid figcaption {
+    margin: 0;
+    padding-top: 8px;
+    text-align: center;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 14px;
+    color: #a13d9e;
+  }
+
+  .footer-note {
+    display: none;
+    margin-top: 34px;
+    color: #fff0fb;
+    font-size: 13px;
+    max-width: 460px;
+    line-height: 1.6;
+    text-shadow: 0 1px 4px rgba(120,20,160,0.3);
+  }
+  code {
+    background: rgba(255,255,255,0.25);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  #nextBtn{
+    margin-top:40px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff5fa2,#9333ea);
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s ease;
+    box-shadow:0 10px 25px rgba(147,51,234,.35);
+}
+
+#nextBtn:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 15px 35px rgba(147,51,234,.5);
+}
+
+#nextBtn:active{
+    transform:scale(.97);
+}
+.button-container{
+    width:100%;
+    max-width:900px;
+    margin:20px auto;
+    display:flex;
+    justify-content:flex-start;
+}
+
+#nextBtn{
+    display: none; /* Hidden at first */
+
+    position: absolute;
+    top: 30px;
+    right: 30px;
+
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff5fa2,#9333ea);
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s ease;
+    box-shadow:0 10px 25px rgba(147,51,234,.35);
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+
+  <div class="cake-wrap" id="cake" onclick="revealSurprise()">
+    <div class="plate"></div>
+    <div class="tier tier-bottom" id="tierBottom"></div>
+    <div class="tier tier-top" id="tierTop"></div>
+    <div class="drip"></div>
+    <div class="candle" style="left:44%;"><div class="flame"></div></div>
+    <div class="candle" style="left:50%; transform:translateX(-50%); bottom:158px;"><div class="flame"></div></div>
+    <div class="candle" style="left:58%;"><div class="flame"></div></div>
+  </div>
+  
+  <p class="tap-hint" id="tapHint">tap me!</p>
+
+  <h1 class="surprise-title" id="surpriseTitle">Surprise!! 🎉</h1>
+
+  <h2 class="gallery-heading" id="galleryHeading">a few sweet memories, just for you
+    <br> Tap the photo
+  </h2>
+
+  <div class="gallery" id="gallery"></div>
+
+  <p class="footer-note" id="footerNote">
+
+  </p>
+
+</div>
+
+<div> <button id="nextBtn">Next</button></div>
+<script>
+  const pinkPurple = ['#ff8fd0', '#c98bff', '#ff6fb5', '#a566ff', '#ffb3de', '#9b4dff', '#ff9edb', '#d9a6ff'];
+
+  // EDIT ME: put your own image filenames/paths here, in the order you want them to appear.
+  // Put the image files in the same folder as this HTML file (or use a full URL).
+  const photos = [
+    'https://scontent.fceb1-4.fna.fbcdn.net/v/t39.30808-6/482046992_641896948788925_7756609707664942182_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1920&ctp=s1080x1920&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEEEtyCsJWJgFGXYbjMDJdI8OEGu-18_5bw4Qa77Xz_lkLIRVSRuS5avbAK3PeGhBDxahK5uulzY1YrOF6xidZl&_nc_ohc=ERnl7Eq23QUQ7kNvwF7q9UU&_nc_oc=AdqdRexMjLxkrhzIhOH9U-es17IbT4mYT01J5zhhGVB4t2c9KVYtBGUyPuWNbez-bb0&_nc_zt=23&_nc_ht=scontent.fceb1-4.fna&_nc_gid=IJkHddzCkbCB_e-Meaknww&_nc_ss=7b2a8&oh=00_AQCoDilXdKjZUJSshZl2f5IaJWcxIp5A9zUqlgXhvlKJxg&oe=6A64CA1F',
+    'https://scontent.fceb1-3.fna.fbcdn.net/v/t39.30808-6/751549879_1577322517737645_4878557496878181995_n.jpg?stp=dst-jpg_tt6&cstp=mx1542x2047&ctp=p526x296&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHKfKSWB3LX1kxvxKxtRpFFmAW1NWL4P0iYBbU1Yvg_SPCqx-efuULBohyjfYh5j_Nhe4jueihlTjbdBRMBGNMk&_nc_ohc=N7jt_faVDEYQ7kNvwH1eRn8&_nc_oc=AdpAfw3RixWqDlcqMwTUNabGiOzRUZIrHzWSCuFNdeSiHXDFbLfeQX9-PdyfGN0PXrM&_nc_zt=23&_nc_ht=scontent.fceb1-3.fna&_nc_gid=PXdM9oe6APqqBmrWqk3Ukw&_nc_ss=7b2a8&oh=00_AQAJKXjtjIiNrJVBPyydMMpc_d5FjFTyPZxDBQHeHcIm5Q&oe=6A649DCE',
+    'https://scontent.fceb1-5.fna.fbcdn.net/v/t39.30808-6/484519639_1322403145864492_7787081861224953643_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx768x1020&ctp=s768x1020&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE8b50j8orUl2fwcPWrZkWvOquUAjtWsGk6q5QCO1awaTcUCIwL7l4Y1WSkuQTxvXNgn9FkX8shtJgnzcxfKupS&_nc_ohc=UyQ4IXy9CpQQ7kNvwEB3CQZ&_nc_oc=AdqewGS773zXOL4knzK8mYsII-SqtBYYSZ4v3cZDaWfCcMTKhwfVXlwIlC0u1Rf-JCI&_nc_zt=23&_nc_ht=scontent.fceb1-5.fna&_nc_gid=t1YKiwASERY1eVgjs7l4ag&_nc_ss=7b2a8&oh=00_AQBtzjT1IXT7oUiZmyU7_kaYp4J4hYTISomG0AfzxporqA&oe=6A64B422',
+    'https://scontent.fceb1-2.fna.fbcdn.net/v/t39.30808-6/470632313_1259150292189778_7847219264976887801_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1440&ctp=s1080x1440&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFkLIQHgfhT2x9IJR8j6rY1f2hV_AXYyvV_aFX8BdjK9aZDf6EciT_cGCkHvBXdnarn1qeyAXlVf2FlNP0Tn6bw&_nc_ohc=vKIdsqaZStoQ7kNvwHo-rN0&_nc_oc=Adq3kblc06sXuJGLNsVHHgqqOMW3-ipA4TxXfOIjx9PtbzKvxwN1ep1ElhYGPBpuR7Y&_nc_zt=23&_nc_ht=scontent.fceb1-2.fna&_nc_gid=U-ABL3az6vJ4MKrwlt8iXw&_nc_ss=7b2a8&oh=00_AQCBDkeHfGsymVHS1vUn-6MVILyG_b5M6J8ZmGtqQAJqjg&oe=6A64C7AE',
+    'https://scontent.fceb1-4.fna.fbcdn.net/v/t1.6435-9/37956521_248116362669267_4725025352055783424_n.jpg?stp=dst-jpg_tt6&cstp=mx780x1040&ctp=s780x1040&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGi05U5VPAXGeOqmYAAvcSUjmZV4oKhBtSOZlXigqEG1OY7ncee-TJ2w86dLLj4EhvurQ-FTz0Lu6WrPn-qp-S_&_nc_ohc=ZHzSBX0ElPUQ7kNvwHrQh0t&_nc_oc=AdoLd8DfjjgITL32JzBDaX8bfeH_ReVn2Agn7nqnq0HvMwahsH5NHIPbIWH1xIaWVCI&_nc_zt=23&_nc_ht=scontent.fceb1-4.fna&_nc_gid=J2FQeSrk0yEwGzqNK9D5mA&_nc_ss=7b2a8&oh=00_AQCLOti76C_8w35ac67Kf6ZLQo6KoI4QFR_wjgd5KRgVjA&oe=6A864201',
+    'https://scontent.fceb1-3.fna.fbcdn.net/v/t39.30808-6/475260436_1287192746052199_4232690909436127383_n.jpg?stp=dst-jpg_tt6&cstp=mx1542x2048&ctp=s1542x2048&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHs03l8Jr6rNGNJwqh82OAH4qAeILC-43fioB4gsL7jdyMyv7vT2jeVxrXEOTObFgDrVWVeKCHYpSH66TPKGFxp&_nc_ohc=bW6AG1TPFvIQ7kNvwF4-fYY&_nc_oc=AdoQLJE6zU1C4j3vlYCrw7WjjUss49N5shv5AnShXEZX4rWu4I38sB2aZD3miG1PML8&_nc_zt=23&_nc_ht=scontent.fceb1-3.fna&_nc_gid=xFJwDy6kDQXbMHJ6SwT56w&_nc_ss=7b2a8&oh=00_AQCYPGoXbm6mA3lbb1eIfOqUaFUZqsNGn8z26HQQ6NCMwQ&oe=6A64A3C6',
+    'https://scontent.fdvo8-1.fna.fbcdn.net/v/t39.30808-6/751563616_1577854797684417_6167479324441399121_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1536x2048&ctp=p526x296&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeF8OmubmX8B6J0SYMmWtK4IQwrgkqnV9OFDCuCSqdX04SnNwuXShXtSwwdaSAhB0sxW5GVlfPGe3b4WcbrjBDJV&_nc_ohc=igx75ddlT7kQ7kNvwGvINQh&_nc_oc=AdrHxwFoiAmslIM3WHqpIwWf7hBW37rvHzJclSCU-2st0UwT69oXWcQIh4I3QTebIes&_nc_zt=23&_nc_ht=scontent.fdvo8-1.fna&_nc_gid=lpcg3YvZrk_SPyLbcjoAoQ&_nc_ss=7b2a8&oh=00_AQB8AEePvQwA546UVqFUtxkjTwDkP0NSWqRXbFbovHgkyg&oe=6A654642',
+    'https://scontent.fceb1-5.fna.fbcdn.net/v/t1.6435-9/59566802_411912342956334_7715725425174904832_n.jpg?stp=dst-jpg_tt6&cstp=mx1194x823&ctp=s1194x823&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF3vbIUbb5FAuySPCEE4TAMjfMpMcnp4GmN8ykxyengaae0NgOBgyT4ycUVta1CYjA0uDq6DhM_FT8Wzlhhi033&_nc_ohc=Cg_7JWG2CqgQ7kNvwHEA3fw&_nc_oc=AdqzfNPycJsprb20IXoKWSygAibi7fnQA0nUXjQF38kgPFKFuh8fUl3TRJzMY0bob9A&_nc_zt=23&_nc_ht=scontent.fceb1-5.fna&_nc_gid=Trmj0zM6NEiNAzYUCb8l0w&_nc_ss=7b2a8&oh=00_AQAJYIEvyKHbWhZWKmZuImTi_HTaVO0ONBtFLi_kp8PZhA&oe=6A865715',
+    'https://scontent.fdvo5-1.fna.fbcdn.net/v/t39.30808-6/751883958_1577873121015918_51565050436614234_n.jpg?stp=dst-jpg_tt6&cstp=mx915x720&ctp=s640x640&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFtCa472RwoTGS7SehUbHvCjIZi9qwgw_qMhmL2rCDD-r-n1nKrlCbqcENfMsMustKGS5VIr7ZCU_es4fc1EeJW&_nc_ohc=-JTsWsgQSBcQ7kNvwE_oiYC&_nc_oc=AdpF-FmX67vn23PvLG49MtKcxTfY60lH19T-c-wGPc8YajDYjv9pGFrHXe7ZKBQaeIw&_nc_zt=23&_nc_ht=scontent.fdvo5-1.fna&_nc_gid=BQCbShUcRBHlmuLvw2tN0Q&_nc_ss=7b2a8&oh=00_AQCcoDZzXXyVpRz7cbVqL2PcFdOkJVcJJu8ZHBgOPrJYIA&oe=6A65755D',
+    'https://scontent.fceb1-2.fna.fbcdn.net/v/t39.30808-6/475060829_1286881202750020_2550814573134380833_n.jpg?stp=dst-jpg_tt6&cstp=mx946x1920&ctp=s946x1920&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFM7HH1DBSdFj8uMSMrQzPt1UOeetk_GuXVQ5562T8a5aaTIHkkz63R5OyxGMf-hGgsD9cgmwLacPQf1LNEFP7M&_nc_ohc=ioBduZHZTb8Q7kNvwHpFEPj&_nc_oc=AdpN8OvLv6KfG-KmJNYgibsUdzAPzHn1214FrG2JR3SHBcyFobtPfXti0Lj9GVLZuR4&_nc_zt=23&_nc_ht=scontent.fceb1-2.fna&_nc_gid=lYwX1yZRBBK40sVj-YXUAg&_nc_ss=7b2a8&oh=00_AQCWcF2bct3zivFVGSETcMHvmeIiNiYcnB49hqN1KQZYJA&oe=6A64A2EF',
+    'https://scontent.fceb1-4.fna.fbcdn.net/v/t39.30808-6/475202667_1286881199416687_6859569685663716590_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG8D-Z7bUXs2IOiR-ismQo1Uaj3Yfcw_xRRqPdh9zD_FANCKex48Q82KYLFINvOBztGhddXMdhzZXORyWvVAlgg&_nc_ohc=VksaGANhbpQQ7kNvwHmSXsh&_nc_oc=AdrHKjKs3Dm9kVZN8qk0JmQqW1AufOaPLURIY6qPa1-PJ1NKA9qr4DzaGuMVVS0brVQ&_nc_zt=23&_nc_ht=scontent.fceb1-4.fna&_nc_gid=ybXJ5tO6XjHuw3dpJCOVLQ&_nc_ss=7b2a8&oh=00_AQCjpasURYAk94ooqQYk8_yo6yWh67P4GCT9vLUiVWaOKg&oe=6A64B642'
+  ];
+
+  // EDIT ME: caption under each photo, same order as above.
+  const captions = ['Len and Ate Ardy', 'Ryne and Ate Ardy', 'Ivy and Ate Ardy', 'Ina and Ate Ardy', 'Au and Ate Ardy', 'Mama-Papa and Ate Ardy', 'Bibi', 'Alyanna', 'Grey Oliver', 'Rocky-boy', 'Lovie', ];
+
+  // EDIT ME: message shown on the back when a photo is clicked, same order as above.
+  const messages = [
+    'Hello, Tee! Thank you for everything. I love you so much, and I will always be proud of you. Take care of urself ha, ayaw kaayo ka stress! Im truly grateful to have you in my life. You will always hold a special place in my heart! Happy Birthday! ❤️🌸 ',
+    'Yoo, Joooo! Happy happy birthday to youuuu! 🫶 Thank you for always doing your best to give us the life you promised and for being such a wonderful ate to me. Keep living and loving your lifeee! Im forever proud of u, Jo I love you so much, my Jo buddy ate Ardy!!. ',
+    'I honestly dont know what to say because words can never fully express how much you mean to me. Thank you for every sacrifice and for always believing in me. You have been my inspiration and greatest teacher in life. Happy 25th Birthday, Ate! I pray God blesses you with happiness, good health, success, and endless love. ❤️🌸',
+    'Deaaaar teeee, sugod pagka Bata Nako naa ka saakong side.. always a funny ,scary , or even random na ate, I always appreciate on what you have done and what you sacrifice te, you are more like second parent Nako , pag naay nangaway always present Ang ates and bro REMEMBER,We will always ALWAYS love you and support you, no matter what challenges are, sa hirap man o ginhawa unta Maka ginhawa kag tae Love - ina',
+    'Dear ate ardy thank you for all of you are sacrifice and gratitude for our family and Im really sorry if sometimes i may look like a burden for you happy 25th!! Birthday te goooooooood bleeeeeis and thank you for alll 🎉',
+    'Happy birthday Ardy, sana maligaya ka sa araw na ito at mag karoon ka nang pang habang buhay and hope your successful sa iyong mga pangarap, yon lang, Happy 25th birthday! Mama',
+    'Imissyousomuch bibi ❤️ happy birthday 🎂🎉 soon taga birthday natu present nata permi mwuaaaaa. Iloveyousomuch mylove ❤️',
+    'Happy Birthday, Tita Ardy. 🐾❤️ Thank you for loving me and my little Greyo with all your heart. You gave us a home filled with warmth, care, and happiness, and we will always be grateful for that. Even though we are no longer by your side, our love for you will never fade. We are always watching over you and cheering for you from heaven. Keep smiling, stay strong, and always remember that you will forever be our favorite human. Happy 25th Birthday! We love you always. 🌈🤍',
+    'Woof! Happy 25th Birthday, Mowma! 🐶🎉 Thank you for every cuddle, every meal, every walk, and every moment we shared. I may have crossed the Rainbow Bridge years ago, but my love for you never left. Whenever you think of me, imagine my tail wagging with joy. Please dont be sad—Im always watching over you. Thank you for being the best Ate and the best human I could ever ask for. I love you forever. ❤️🐾🌈',
+    'Meow... Happy Birthday, Tita! 🐱❤️ Thank you for being the best cat Tita I could ever ask for. Please dont carry any guilt in your heart because you gave me nothing but love from the very beginning. My happiest memories were the ones I spent with you. Whenever you miss me, just remember that Im always close, watching over you with love. Happy 25th Birthday, Tita. I love you always. 🌈🐾',
+    'Meow meow! Happy Birthday, Tita Ardy! 🐾💜 Thank you for always cuddling me, carrying me, and making me feel so loved. Thank you for buying my cat food whenever Mama or Tita Len couldnt. Even though Im a spoiled little kitty, you never stopped taking care of me. Thank you for being the best cat Tita. I promise to keep making biscuits, purring, and filling your days with happiness. I love you, Tita! Happy Birthday! Love, your spoiled kitty, Lovie. 🐱💕',
+  ];
+
+  function randBetween(a, b) { return a + Math.random() * (b - a); }
+
+  function spawnBokeh() {
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('div');
+      b.className = 'bokeh';
+      const size = randBetween(6, 22);
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = randBetween(0, 100) + 'vw';
+      b.style.bottom = '-' + randBetween(0, 40) + 'px';
+      b.style.animationDuration = randBetween(10, 20) + 's';
+      b.style.animationDelay = randBetween(0, 12) + 's';
+      document.body.appendChild(b);
+    }
+  }
+  spawnBokeh();
+
+  function spawnConfetti() {
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = randBetween(0, 100) + 'vw';
+      c.style.background = pinkPurple[Math.floor(Math.random() * pinkPurple.length)];
+      c.style.animationDuration = randBetween(2.2, 4) + 's';
+      c.style.animationDelay = randBetween(0, 0.8) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5200);
+    }
+  }
+
+  function spawnBalloons() {
+    for (let i = 0; i < 10; i++) {
+      const bal = document.createElement('div');
+      bal.className = 'balloon';
+      bal.style.left = randBetween(4, 92) + 'vw';
+      bal.style.background = `linear-gradient(160deg, #fff 0%, ${pinkPurple[Math.floor(Math.random() * pinkPurple.length)]} 70%)`;
+      const drift = randBetween(-60, 60) + 'px';
+      const rot = randBetween(-20, 20) + 'deg';
+      bal.style.setProperty('--drift', drift);
+      bal.style.setProperty('--rot', rot);
+      bal.style.animation = `riseBalloon ${randBetween(5, 8)}s ease-in forwards`;
+      bal.style.animationDelay = randBetween(0, 1.2) + 's';
+      document.body.appendChild(bal);
+      setTimeout(() => bal.remove(), 9000);
+    }
+  }
+
+  function buildGallery() {
+    const gallery = document.getElementById('gallery');
+    const count = photos.length;
+    for (let i = 0; i < count; i++) {
+      const card = document.createElement('figure');
+      card.className = 'polaroid';
+      const tilt = randBetween(-8, 8) + 'deg';
+      card.style.setProperty('--tilt', tilt);
+      card.style.setProperty('--delay', (i * 0.08) + 's');
+
+      const flipInner = document.createElement('div');
+      flipInner.className = 'flip-inner';
+
+      const front = document.createElement('div');
+      front.className = 'flip-front';
+      const c1 = pinkPurple[i % pinkPurple.length];
+      const c2 = pinkPurple[(i + 3) % pinkPurple.length];
+      const inner = document.createElement('div');
+      inner.className = 'photo-inner';
+      inner.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+      const img = document.createElement('img');
+      img.src = photos[i];
+      img.alt = captions[i % captions.length];
+      img.onerror = function () { this.remove(); };
+      inner.appendChild(img);
+      const caption = document.createElement('figcaption');
+      caption.textContent = captions[i % captions.length];
+      front.appendChild(inner);
+      front.appendChild(caption);
+
+      const back = document.createElement('div');
+      back.className = 'flip-back';
+      const msg = document.createElement('p');
+      msg.textContent = messages[i % messages.length];
+      back.appendChild(msg);
+
+      flipInner.appendChild(front);
+      flipInner.appendChild(back);
+      card.appendChild(flipInner);
+
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+
+      gallery.appendChild(card);
+    }
+  }
+
+  let revealed = false;
+  function revealSurprise() {
+    if (revealed) return;
+    revealed = true;
+
+    document.getElementById('tapHint').style.display = 'none';
+    document.getElementById('cake').classList.add('popped');
+    spawnConfetti();
+    spawnBalloons();
+
+    setTimeout(() => {
+      document.getElementById('cake').style.display = 'none';
+      document.getElementById('surpriseTitle').style.display = 'block';
+      document.getElementById('galleryHeading').style.display = 'block';
+      document.getElementById('gallery').style.display = 'flex';
+      document.getElementById('footerNote').style.display = 'block';
+      document.getElementById("nextBtn").style.display = "block";
+      buildGallery();
+    }, 550);
+  }
+  document.getElementById("nextBtn").onclick = function () {
+    window.location.href = "End.html";
+};
+</script>
+
+</body>
+</html>

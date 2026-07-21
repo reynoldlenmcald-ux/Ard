@@ -1,0 +1,266 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Times New Roman', Times, serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:linear-gradient(135deg,#FFD6E8,#F5D0FE,#E9D5FF);
+overflow: hidden;
+}
+
+/* Glass Card */
+
+.container{
+
+    width:90%;
+    max-width:700px;
+
+    padding:60px 40px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    border:2px solid rgba(255,255,255,.5);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+
+    z-index:100;
+
+    animation:fade 1.5s;
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+h2{
+
+    color:#a855f7;
+
+    margin-bottom:15px;
+
+    font-weight:600;
+
+}
+
+h1{
+
+    font-family:'Times New Roman', Times, serif;
+
+    font-size:65px;
+
+    color:#db2777;
+
+    margin-bottom:15px;
+
+}
+
+h3{
+
+    font-size:36px;
+
+    color:#7e22ce;
+
+    margin-bottom:20px;
+
+}
+
+p{
+
+    font-size:18px;
+
+    color:#555;
+
+    line-height:1.8;
+
+    margin-bottom:40px;
+
+}
+
+/* Button */
+
+button{
+
+    padding:18px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ec4899,#9333ea);
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 35px rgba(168,85,247,.45);
+
+}
+
+/* Floating Icons */
+
+.heart,
+.flower{
+
+    position:absolute;
+
+    font-size:35px;
+
+    animation:float 10s linear infinite;
+
+    opacity:.8;
+
+}
+
+@keyframes float{
+
+    from{
+
+        transform:translateY(100vh) rotate(0deg);
+
+    }
+
+    to{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+    }
+
+}
+
+/* Hearts */
+
+.h1{
+left:5%;
+animation-duration:9s;
+}
+
+.h2{
+left:18%;
+animation-duration:13s;
+animation-delay:2s;
+}
+
+.h3{
+left:50%;
+animation-duration:11s;
+animation-delay:1s;
+}
+
+.h4{
+left:75%;
+animation-duration:12s;
+}
+
+.h5{
+left:90%;
+animation-duration:10s;
+animation-delay:3s;
+}
+
+/* Flowers */
+
+.f1{
+left:10%;
+animation-duration:15s;
+}
+
+.f2{
+left:35%;
+animation-duration:14s;
+animation-delay:2s;
+}
+
+.f3{
+left:60%;
+animation-duration:16s;
+animation-delay:4s;
+}
+
+.f4{
+left:82%;
+animation-duration:13s;
+}
+
+.f5{
+left:95%;
+animation-duration:17s;
+animation-delay:1s;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:45px;
+
+    }
+
+    h3{
+
+        font-size:28px;
+
+    }
+
+    p{
+
+        font-size:16px;
+
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+}
